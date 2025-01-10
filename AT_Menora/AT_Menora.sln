@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35431.28
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AT_Menora", "AT_Menora.csproj", "{17479AFE-BB51-46B1-9A34-ED420D428000}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "items", "items", "{D500BE5D-540B-4B67-9FE0-81994CC75171}"
+	ProjectSection(SolutionItems) = preProject
+		..\AT_run.cmd = ..\AT_run.cmd
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution items", "Solution items", "{BBF5274A-66AF-4044-B70A-1A7DD8B558AF}"
+	ProjectSection(SolutionItems) = preProject
+		dev.runsettings = dev.runsettings
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{17479AFE-BB51-46B1-9A34-ED420D428000}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17479AFE-BB51-46B1-9A34-ED420D428000}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17479AFE-BB51-46B1-9A34-ED420D428000}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17479AFE-BB51-46B1-9A34-ED420D428000}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2341D90F-E842-450F-8A03-FA256EBE48DA}
+	EndGlobalSection
+EndGlobal

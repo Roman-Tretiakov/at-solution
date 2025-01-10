@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <TestRunParameters>
+    <Parameter name="browser" value="chrome" />
+    <Parameter name="localDBType" value="CopiesDb" />
+    <Parameter name="url" value="https://https://menora-trading.unitup.space/" />
+    <Parameter name="locale" value="en" />
+    <Parameter name="theme" value="dark" />
+  </TestRunParameters>
+</RunSettings>
