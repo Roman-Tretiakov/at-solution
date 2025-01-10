@@ -1,15 +1,14 @@
 ﻿using AT_Menora.Core.Constants;
+using AT_Menora.Core.Models;
 using AT_Menora.Core.WorkWithCore;
-using AT_Menora.Implementations.ApiImplement;
+using AT_Menora.HelperProject;
 using AT_Menora.HelperProject.Context;
+using AT_Menora.Implementations.EntitiesConfig;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using AT_Menora.Implementations.EntitiesConfig;
 using TechTalk.SpecFlow;
 using TechTalk.SpecFlow.Bindings;
 using TechTalk.SpecFlow.Bindings.Reflection;
-using AT_Menora.Core.Models;
-using AT_Menora.HelperProject;
 
 namespace AT_Menora.Core.Transformations
 {
@@ -187,9 +186,7 @@ namespace AT_Menora.Core.Transformations
         {
             dynamic currentEntity = type.ToLower() switch
             {
-                "agent" => ScenarioDictionary.Get<Agent>(Context.CurrentAgent),
                 "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentSuperAdmin),
-                "agent message" => ScenarioDictionary.Get<string>(Context.LastAgentMessage),
                 _ => $"current {type}"
             };
 
@@ -205,7 +202,6 @@ namespace AT_Menora.Core.Transformations
         {
             var entityName = type.ToLower() switch
             {
-                "agent" => ScenarioDictionary.Get<Agent>(Context.CurrentAgent).Name,
                 "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentSuperAdmin).Name,
                 "group" => ScenarioDictionary.Get<Group>(Context.CurrentGroup).Name,
                 _ => $"current {type}"
@@ -234,72 +230,6 @@ namespace AT_Menora.Core.Transformations
             return entity;
         }
 
-        [StepArgumentTransformation(@"'([Aa]dmin \d{1,3}|[Aa]gent \d{1,3}|[Cc]lient \d{1,3}|[Gg]roup \d{1,3}|[Cc]hannel \d{1,3}) (\w.+)'")]
-        public string GetEntityPropertyValueTransform(string entityNumber, string fieldName)
-        {
-            var objectInDictionary = entityNumber.Split(" ", StringSplitOptions.TrimEntries)[0].ToLower() switch
-            {
-                "admin" => ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAdmins)[entityNumber],
-                "agent" => ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAgents)[entityNumber],
-                "client" => ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioClients)[entityNumber],
-                "group" => ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioGroups)[entityNumber],
-                "channel" => ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioChannels)[entityNumber]
-            };
-
-            object entity = objectInDictionary switch
-            {
-                Agent agent => new AgentApiImplement(agent.Name),
-                _ => throw new NotImplementedException($"This type of object is not implemented yet. ")
-            };
-
-            var entityType = entity.GetType();
-
-            foreach (var property in entityType.GetProperties())
-            {
-                if (property.Name.Equals(fieldName, StringComparison.CurrentCultureIgnoreCase))
-                    return property.GetValue(entity)?.ToString();
-            }
-
-            throw new ArgumentException($"Field with name '{fieldName}' is absent in the object {entityType}. ");
-        }
-
-        [StepArgumentTransformation(@"([Aa]gent [0-9]{1,3}) (id|name)")]
-        public string ScenarioAgentIdTransform(string entityNumber, string entityField)
-        {
-            AgentDTO agentDto;
-
-            if (ScenarioDictionary.TryGetValue(Context.ScenarioAgents, out Dictionary<string, object> dictionary))
-            {
-                if (dictionary.TryGetValue(entityNumber, out var agent) && agent is Agent castAgent)
-                {
-                    agentDto = new AgentApiImplement(castAgent.Name).Agent;
-
-                    return entityField switch
-                    {
-                        "id" => agentDto.Id,
-                        "name" => agentDto.Name,
-                        _ => throw new ArgumentException("Invalid entity field.", nameof(entityField))
-                    };
-                }
-            }
-
-            var lockedAgent = UseEntity.LockEntityInDb<Agent>(EntityRole.Agent);
-            agentDto = new AgentApiImplement(lockedAgent.Name).Agent;
-
-            ScenarioDictionary.Add(Context.CurrentAgent, lockedAgent);
-            ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAgents, entityNumber, lockedAgent);
-
-            Logger.Info($"Agent with name: {lockedAgent.Name} is picked in local DB up and saved in dictionary as: '{entityNumber}'\r\n" +
-                        $"for step: '{_scenarioContext.StepContext.StepInfo.Text}'. ");
-
-            return entityField switch
-            {
-                "id" => agentDto.Id,
-                "name" => agentDto.Name,
-                _ => throw new ArgumentException("Invalid entity field. ", nameof(entityField))
-            };
-        }
-
         [StepArgumentTransformation(@"for '(.+)'")]
         [StepArgumentTransformation(@"with '(.+)'")]
         public string ScenarioLockedEntitiesTransform(string value)
@@ -313,17 +243,6 @@ namespace AT_Menora.Core.Transformations
 
             switch (userRole)
             {
-                case EntityRole.Agent:
-                    if (ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAgents).TryGetValue(entityName, out var agent))
-                    {
-                        var _agent = (Agent)agent;
-                        name = _agent.Name;
-                        break;
-                    }
-
-                    message = $"Agent with name '{entityName}' is not present in '{Context.ScenarioAgents}' scenario dictionary. ";
-                    break;
-
                 case EntityRole.Admin:
                     if (ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAdmins).TryGetValue(entityName, out var admin))
                     {
@@ -354,16 +273,6 @@ namespace AT_Menora.Core.Transformations
 
             switch (userRole)
             {
-                case EntityRole.Agent:
-                    if (ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAgents).TryGetValue(entityName, out var agent))
-                    {
-                        entity = (Agent)agent;
-                        break;
-                    }
-
-                    message = $"Agent with name '{entityName}' is not present in '{Context.ScenarioAgents}' scenario dictionary. ";
-                    break;
-
                 case EntityRole.Admin:
                     if (ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAdmins).TryGetValue(entityName, out var admin))
                     {
@@ -400,23 +309,6 @@ namespace AT_Menora.Core.Transformations
 
                     ScenarioDictionary.Add(Context.CurrentSuperAdmin, lockedEntity);
                     ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAdmins, entityName, lockedEntity);
-                    break;
-
-                case EntityRole.Agent:
-
-                    var agents = ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAgents);
-
-                    if (agents.ContainsKey(entityName))
-                    {
-                        var agent = (Agent)agents[entityName];
-                        lockedEntity = agent;
-                        break;
-                    }
-
-                    lockedEntity = UseEntity.LockEntityInDb<Agent>(entityRole);
-
-                    ScenarioDictionary.Add(Context.CurrentAgent, lockedEntity);
-                    ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAgents, entityName, lockedEntity);
                     break;
             }
 

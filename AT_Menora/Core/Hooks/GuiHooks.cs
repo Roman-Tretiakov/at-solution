@@ -1,20 +1,17 @@
-﻿using AT_Menora.Core.Api.Methods;
-using AT_Menora.Core.Api.Models;
-using AT_Menora.Core.Constants;
+﻿using AT_Menora.Core.Constants;
+using AT_Menora.Core.Models;
 using AT_Menora.Core.WorkWithCore;
-using Newtonsoft.Json;
+using AT_Menora.HelperProject;
+using AT_Menora.HelperProject.Context;
+using AT_Menora.Implementations.EntitiesConfig;
+using AT_Menora.Implementations.GuiImplement;
 using OpenQA.Selenium;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using AT_Menora.Implementations.EntitiesConfig;
 using TechTalk.SpecFlow;
 using TechTalk.SpecFlow.Bindings;
-using CollectionExtensions = Castle.Core.Internal.CollectionExtensions;
-using AT_Menora.Core.Models;
-using AT_Menora.HelperProject.Context;
-using AT_Menora.HelperProject;
 using static AT_Menora.HelperProject.SeleniumWrapper;
-using AT_Menora.Implementations.GuiImplement;
+using CollectionExtensions = Castle.Core.Internal.CollectionExtensions;
 
 namespace AT_Menora.Core.Hooks
 {
@@ -180,7 +177,6 @@ namespace AT_Menora.Core.Hooks
                         switch (ProviderType.ToLower())
                         {
                             case "local": case "'local'": AuthorizationLocal("Gui", Enum.Parse<EntityRole>(RoleName, true)); break;
-                            case "facebook": case "'facebook'": AuthorizationByFacebook(); break;
                             default: throw new Exception("This authorization type is not valid");
                         }
                     }
@@ -209,11 +205,6 @@ namespace AT_Menora.Core.Hooks
                                 AuthorizationLocal("Api", Enum.Parse<EntityRole>(RoleName, true));
                                 GoToUrlWithDataInStorage(PageName, Constants.Constants.AgentStartPage,
                                     StorageType.localStorage, null, Token);
-                                break;
-                            case "facebook":
-                            case "'facebook'":
-                                GoToUrl(PageName);
-                                AuthorizationByFacebook();
                                 break;
                             default: throw new Exception("This authorization type is not valid");
                         }
@@ -436,28 +427,6 @@ namespace AT_Menora.Core.Hooks
                                 break;
                             }
 
-                        case EntityRole.Agent:
-                            {
-                                Agent agent;
-                                var scenarioAgents = ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAgents);
-
-                                if (scenarioAgents != null && scenarioAgents.ContainsKey(userNumber))
-                                {
-                                    agent = (Agent)scenarioAgents[userNumber];
-                                }
-                                else
-                                {
-                                    agent = UseEntity.LockEntityInDb<Agent>(role);
-                                    ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAgents, userNumber, agent);
-                                }
-
-                                Token = new ApiMethods().GetWebStorageAccessToken(agent);
-                                agent.AccessToken = JsonConvert.DeserializeObject<AccessToken>((string)Token).Token;
-
-                                ScenarioDictionary.Add(Context.CurrentAgent, agent);
-                                break;
-                            }
-
                         default:
                             throw new ArgumentException($"Role '{role}' is not valid during local authorization. ");
                     }
@@ -465,15 +434,6 @@ namespace AT_Menora.Core.Hooks
 
                 default: throw new Exception($"Implement type '{implementType}' is not valid. ");
             }
-        }
-
-        private void AuthorizationByFacebook()
-        {
-            //var askMeInterfaces = new Implementations.All_Interfaces.AskMeInterfaces();
-            //var login = EnvironmentConfig.Config.GetUserName();
-            //var password = EnvironmentConfig.Config.GetUserPassword();
-            //askMeInterfaces.AuthorizationByFacebookGui.ClickLoginButton(FacebookLoginButtonName.ToLower());
-            //askMeInterfaces.AuthorizationByFacebookGui.FillEmailAndPasswordFields(login, password);
         }
 
         private void CloseAndDeleteWebDriver()

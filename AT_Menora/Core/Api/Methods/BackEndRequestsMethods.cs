@@ -105,7 +105,6 @@ namespace AT_Menora.Core.Api.Methods
 
             obj = GetEntityData(entity: obj, token: token, keyValues: keyValues);
 
-            if (obj is AgentDTO agent) agent.Token = GetTokenByUserName(entityName);
             return obj;
         }
 
@@ -149,11 +148,6 @@ namespace AT_Menora.Core.Api.Methods
                     FeatureDictionary.Add(Context.SuperAdminAccessToken, adminToken);
                     FeatureDictionary.Add(Context.CurrentSuperAdmin, user);
                     return adminToken;
-
-                case { } when userName.ToLower().Contains("agent"):
-
-                    user = UseEntity.GetEntityWithoutLocking<Agent>(EntityRole.Agent, nameof(Agent.Name), userName);
-                    break;
             }
 
             return (string)Request.GetAccessToken(controllerUrl: BaseUrl + AuthPath, methodUrl: "", reqMethod: Method.Post, parameters: user, keyName: "accessToken");
@@ -178,9 +172,6 @@ namespace AT_Menora.Core.Api.Methods
             JToken jObject = null;
             var keyValues = new Dictionary<string, object>();
             var type = obj.GetType().Name.ToLower() == "tags" ? "tag" : obj.GetType().Name.ToLower();
-
-            if (requester.Contains("agent", StringComparison.CurrentCultureIgnoreCase))
-                keyValues.Add("agentId", GetId(new AgentDTO(), requester, "admin"));
 
             var token = GetTokenByUserName(requester.ToLower() == "admin"
                 ? Constants.Constants.AdminDefaultName
@@ -269,7 +260,7 @@ namespace AT_Menora.Core.Api.Methods
         {
             EndPointUrlSwitcher(parameters.Count > 0 ? RequestType.Get : RequestType.GetList, obj, out string endPointUrl);
 
-            if (validToken == null || obj is AgentDTO && IsAgentBanned(_entityName))
+            if (validToken == null)
                 validToken = GetTokenByUserName(Constants.Constants.AdminDefaultName);
             try
             {
@@ -319,9 +310,9 @@ namespace AT_Menora.Core.Api.Methods
                 }).Content!;
         }
 
-        public static AgentDTO GetCurrentAgentDTO(Agent agent)
+        public static AdminDTO GetCurrentAgentDTO(Admin admin)
         {
-            var accessToken = GetToken(agent);
+            var accessToken = GetToken(admin);
 
             var response = new BaseRequest(BaseUrl + AdminBePath, AgentControllerUrl + AgentMe, Method.Get)
                 .SendRestRequestWithoutAnalyze(dataInBody: null, dataInParams: null, headers: new Dictionary<string, string>()
@@ -329,7 +320,7 @@ namespace AT_Menora.Core.Api.Methods
                     { "authorization", (string)accessToken }
                 }).Content;
 
-            var agentInstance = JsonConvert.DeserializeObject<AgentDTO>(response);
+            var agentInstance = JsonConvert.DeserializeObject<AdminDTO>(response);
             agentInstance.UsedLangs ??= new List<string> { "en" };
             agentInstance.Token = (string)accessToken;
 
@@ -343,7 +334,7 @@ namespace AT_Menora.Core.Api.Methods
 
             return type switch
             {
-                "agent" or "agentdto" => JsonConvert.DeserializeObject<AgentDTO>(data),
+                "admin" or "admindto" => JsonConvert.DeserializeObject<AdminDTO>(data),
                 _ => throw new Exception("This entity type is not valid"),
             };
         }

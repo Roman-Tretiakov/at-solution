@@ -41,4 +41,13 @@
     <Folder Include="Implementations\GuiImplement\GuiStepImplements\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="LocalsDB\AdminsDB.mdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LocalsDB\AdminsDB_log.ldf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

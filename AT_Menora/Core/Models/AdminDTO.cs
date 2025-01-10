@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace AT_Menora.Core.Models
 {
-    public class AgentDTO
+    public class AdminDTO
     {
         [JsonIgnore]
         public string Token { get; set; }
@@ -72,12 +72,12 @@ namespace AT_Menora.Core.Models
         [JsonProperty("usedLangs")]
         public List<string> UsedLangs { get; set; }
 
-        public AgentDTO() { }
+        public AdminDTO() { }
 
-        public AgentDTO(string agentId, string agentName, string email = null)
+        public AdminDTO(string admintId, string adminName, string email = null)
         {
-            Id = agentId;
-            Name = agentName;
+            Id = admintId;
+            Name = adminName;
             Email = email;
         }
 
