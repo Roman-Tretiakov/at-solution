@@ -12,7 +12,7 @@ using AT_Menora.HelperProject;
 namespace AT_Menora.Core.Hooks
 {
     [Binding]
-    public sealed class ApiHooks : Steps
+    public sealed class ApiHooks : TechTalk.SpecFlow.Steps
     {
         private const string TagName = "Api";
         private static readonly List<string> AdminNames = new();

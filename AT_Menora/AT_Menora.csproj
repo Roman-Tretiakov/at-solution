@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-
-    <IsPackable>false</IsPackable>
-    <IsTestProject>true</IsTestProject>
+	<OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>true</IsPackable>
     <PlatformTarget>x64</PlatformTarget>
     <TargetFramework>net8.0</TargetFramework>
+	<RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>
   </PropertyGroup>
 
   <ItemGroup>
@@ -29,16 +29,46 @@
     <PackageReference Include="Selenium.WebDriver" Version="4.27.0" />
     <PackageReference Include="SpecFlow.Allure" Version="3.5.0.73" />
     <PackageReference Include="SpecFlow.NUnit" Version="3.9.74" />
+	<PackageReference Include="SpecFlow.Plus.LivingDocPlugin" Version="3.9.57" />
     <PackageReference Include="WebDriverManager" Version="2.17.5" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
+  
+  <ItemGroup>
+	<None Update="allureConfig.json">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="specflow.json">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	</ItemGroup>
+  
+  <ItemGroup>
+	<None Include="App.config" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Content Include="_Dlls\Mono.Cecil.dll" />
+    <Content Include="_Dlls\nunit.engine.api.dll" />
+    <Content Include="_Dlls\nunit.engine.dll" />
+    <Content Include="_Dlls\NUnit3.TestAdapter.dll" />
+  </ItemGroup>	
 
   <ItemGroup>
+    <Folder Include="Features\API\" />
     <Folder Include="Implementations\ApiImplement\ApiStepImplement\" />
     <Folder Include="Implementations\GuiImplement\GuiStepImplements\" />
+    <Folder Include="Steps\APISteps\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".nuget\NuGet.Config" />
+    <None Include=".nuget\NuGet.exe" />
+    <None Include=".nuget\NuGet.targets" />
+    <None Include=".nuget\packages.config" />
   </ItemGroup>
 
   <ItemGroup>

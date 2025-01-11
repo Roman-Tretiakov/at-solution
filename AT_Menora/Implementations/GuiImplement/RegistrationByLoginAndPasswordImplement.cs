@@ -21,25 +21,13 @@ namespace AT_Menora.Implementations.GuiImplement
             switch (role.ToLower())
             {
                 case "admin": GoToUrl(EnvParams.GetDomainUrlByRole(EntityRole.Admin)); break;
-                case "agent":
-                    GoToUrl(EnvParams.GetDomainUrlByRole(EntityRole.Agent));
-                    if (role.Contains("client"))
-                        GoToUrl(EnvParams.GetDomainUrlByRole(EntityRole.Client));
-                    break;
-            }
-            WaitPageIsLoaded();
-            if (role is "admin" or "agent")
-            {
-                //new EmailAuthorizationPage().ClickEmailButton();
-                //new EmailAuthorizationPage().RegisterNowButton();
+                
             }
         }
 
         public void RegistrationAdminAgentGui(string name, string email, string password, string buttonName)
         {
             var userRole = ScenarioDictionary.Get<string>(Constants.UserRole).ToLower();
-
-
         }
 
         public void LocalAuthorizationGui(EntityRole role, string userNumber)
@@ -64,10 +52,6 @@ namespace AT_Menora.Implementations.GuiImplement
                     }
 
                     ScenarioDictionary.Add(Context.CurrentSuperAdmin, admin);
-                    //registrationPage.OpenLoginRegisterModalWindows();
-                    //registrationPage.EnterEmailAdmin(admin.Email);
-                    //registrationPage.EnterPassOnAdminAuthorization(admin.Password);
-                    //registrationPage.ClickOnLogInButtonOnAdmin();
                     break;
             }
         }
@@ -79,13 +63,5 @@ namespace AT_Menora.Implementations.GuiImplement
               {"password", password },
               {"email", email },
             }).StatusCode);
-
-        public void LocalAuthorizationAdminGui(string email, string password)
-        {
-            //registrationPage.OpenLoginRegisterModalWindows();
-            //registrationPage.EnterEmailAdmin(email);
-            //registrationPage.EnterPassOnAdminAuthorization(password);
-            //registrationPage.ClickOnLogInButtonOnAdmin();
-        }
     }
 }

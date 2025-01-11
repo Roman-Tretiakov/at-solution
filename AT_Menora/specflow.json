@@ -15,10 +15,10 @@
   },
   "stepAssemblies": [
     {
-      "assembly": "HelperProject"
+      "assembly": "Allure.SpecFlowPlugin"
     },
     {
-      "assembly": "Allure.SpecFlowPlugin"
+      "assembly": "AT_Menora"
     }
   ]
 }

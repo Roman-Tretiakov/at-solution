@@ -12,7 +12,7 @@ namespace AT_Menora.Core.Hooks
 {
     [TestFixture]
     [Binding]
-    public class AllureHooks : Steps
+    public class AllureHooks : TechTalk.SpecFlow.Steps
     {
         readonly ScenarioContext _localContext;
 

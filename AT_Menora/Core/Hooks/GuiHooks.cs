@@ -16,11 +16,10 @@ using CollectionExtensions = Castle.Core.Internal.CollectionExtensions;
 namespace AT_Menora.Core.Hooks
 {
     [Binding]
-    public sealed class GuiHooks : Steps
+    public sealed class GuiHooks : TechTalk.SpecFlow.Steps
     {
         private readonly ScenarioContext _scenarioContext;
         private static int _countOfScenario;
-        private readonly string FacebookLoginButtonName = "Login with Facebook";
 
         private bool _isAfterScenarioStarted;
 
