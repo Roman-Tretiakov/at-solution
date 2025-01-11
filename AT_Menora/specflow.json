@@ -16,9 +16,6 @@
   "stepAssemblies": [
     {
       "assembly": "Allure.SpecFlowPlugin"
-    },
-    {
-      "assembly": "AT_Menora"
     }
   ]
 }
