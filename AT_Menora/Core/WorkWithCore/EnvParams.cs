@@ -1,17 +1,12 @@
-﻿using System.Xml;
-using AT_Menora.HelperProject;
+﻿using AT_Menora.HelperProject;
+using System.Xml;
 
 namespace AT_Menora.Core.WorkWithCore
 {
     public enum EntityRole
     {
         Admin,
-        SuperAdmin,
-        BrandAdmin,
-        Agent,
-        Client,
-        Group,
-        Channel
+        Agent
     }
 
     public class EnvParams
@@ -34,7 +29,7 @@ namespace AT_Menora.Core.WorkWithCore
             // Load config xml.
             try
             {
-                var path = Path.Combine(AT_Menora.Core.Constants.Constants.GetPathToSolutionRoot() + AT_Menora.Core.Constants.Constants.EnvironmentConfig);
+                var path = Path.Combine(AT_Menora.Core.Constants.Constants.GetPathToSolutionRoot() + Constants.Constants.EnvironmentConfig);
 
                 envXml.Load(path);
             }
@@ -75,15 +70,6 @@ namespace AT_Menora.Core.WorkWithCore
                     return role.SelectSingleNode(UrlNode).InnerText;
 
             throw new Exception($"No url address due to no role - {roleName}");
-        }
-
-        public static (string, string) GetCredentialsByRole(EntityRole roleName)
-        {
-            foreach (XmlNode role in CurrentEnv.SelectNodes(UserCredentials))
-                if (role.Attributes["name"].Value.Equals(AT_Menora.Core.Constants.Constants.GoogleCredentials))
-                    return (role.SelectSingleNode("login").InnerText, role.SelectSingleNode("password").InnerText);
-
-            throw new Exception($"No credentials due to no data for {roleName}");
         }
 
         public static XmlNode GetRoleAsXmlNode(EntityRole roleName)

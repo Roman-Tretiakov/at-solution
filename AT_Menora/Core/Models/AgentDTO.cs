@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AT_Menora.POM
+namespace AT_Menora.Core.Models
 {
-    internal class AuthPOM
+    public class AgentDTO
     {
     }
 }

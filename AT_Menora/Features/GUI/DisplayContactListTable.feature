@@ -5,7 +5,7 @@ Feature: Display Contact List (Table)
     So that I can quickly browse and manage relevant information
 
 Background:
-	Given User Admin 1 has authorized (Gui)
+	Given User Admin 1 has authorized using 'auth0' account (Gui)
 
 @p1 @positive @smoke
 Scenario: Successful loading of contact list

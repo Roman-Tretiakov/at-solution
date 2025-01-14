@@ -37,7 +37,7 @@ namespace AT_Menora.Implementations.GuiImplement
                 case EntityRole.Admin:
                     Admin admin;
 
-                    if (ScenarioDictionary.TryGetValue<Dictionary<string, object>>(Context.CurrentSuperAdmin, out var admins) && admins.Count > 0)
+                    if (ScenarioDictionary.TryGetValue<Dictionary<string, object>>(Context.CurrentAdmin, out var admins) && admins.Count > 0)
                     {
                         admin = (Admin)admins.First(pair => pair.Key.Equals(userNumber)).Value;
 
@@ -51,7 +51,7 @@ namespace AT_Menora.Implementations.GuiImplement
                         Logger.Info($"Admin with name: '{admin.Name}' is picked in local DB up and saved in dictionary '{Context.ScenarioAdmins}' as '{userNumber}'\n");
                     }
 
-                    ScenarioDictionary.Add(Context.CurrentSuperAdmin, admin);
+                    ScenarioDictionary.Add(Context.CurrentAdmin, admin);
                     break;
             }
         }

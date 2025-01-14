@@ -146,7 +146,7 @@ namespace AT_Menora.Core.Api.Methods
                     adminToken ??= (string)Request.GetAccessToken(controllerUrl: BaseUrl + AuthPath, methodUrl: "", reqMethod: Method.Post, parameters: user, keyName: "accessToken");
 
                     FeatureDictionary.Add(Context.SuperAdminAccessToken, adminToken);
-                    FeatureDictionary.Add(Context.CurrentSuperAdmin, user);
+                    FeatureDictionary.Add(Context.CurrentAdmin, user);
                     return adminToken;
             }
 

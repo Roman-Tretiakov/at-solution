@@ -1,4 +1,5 @@
-﻿using AT_Menora.Core.Constants;
+﻿using System.Diagnostics;
+using AT_Menora.Core.Constants;
 using AT_Menora.Core.Models;
 using AT_Menora.Core.WorkWithCore;
 using AT_Menora.HelperProject;
@@ -161,22 +162,6 @@ namespace AT_Menora.Core.Transformations
             commaSeparatedList.Split(new[] { ", " }, StringSplitOptions.None).ToList();
 
         /// <summary>
-        /// Gets default value.
-        /// Example: default password.
-        /// </summary>
-        /// <param name="part1">Start of sentence until 'default'.</param>
-        /// <param name="value"> Full list of values you can see in "case" blocks.</param>
-        /// <param name="part2">End of sentence after 'password'.</param>
-        /// <returns></returns>
-        [StepArgumentTransformation(@"([\s\S]*)default (password|admin login|target url)([\s\S]*)")]
-        public string DefaultTransform(string part1, string value, string part2) =>
-            part1 + value.ToLower() switch
-            {
-                "password" => Constants.Constants.DefaultPassword,
-                _ => "default " + value
-            } + part2;
-
-        /// <summary>
         /// Gets current data of lead, manager, promo and others.
         /// </summary>
         /// <param name="type">Full list of parameters you can see in "case" blocks.</param>
@@ -186,7 +171,7 @@ namespace AT_Menora.Core.Transformations
         {
             dynamic currentEntity = type.ToLower() switch
             {
-                "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentSuperAdmin),
+                "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentAdmin),
                 _ => $"current {type}"
             };
 
@@ -202,8 +187,7 @@ namespace AT_Menora.Core.Transformations
         {
             var entityName = type.ToLower() switch
             {
-                "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentSuperAdmin).Name,
-                "group" => ScenarioDictionary.Get<Group>(Context.CurrentGroup).Name,
+                "admin" => ScenarioDictionary.Get<Admin>(Context.CurrentAdmin).Name,
                 _ => $"current {type}"
             };
 
@@ -212,21 +196,36 @@ namespace AT_Menora.Core.Transformations
             return entityName;
         }
 
-        [StepArgumentTransformation(@"'([Aa]dmin \d{1,3}|[Aa]gent \d{1,3}|[Cc]lient \d{1,3}|[Gg]roup \d{1,3}|[Cc]hannel \d{1,3})'")]
+        [StepArgumentTransformation(@"([Aa]dmin \d{1,3}|[Aa]gent \d{1,3}|[Cc]lient \d{1,3}|[Gg]roup \d{1,3}|[Cc]hannel \d{1,3})")]
         public dynamic GetEntitiesTransform(string entityNumber)
         {
-            var dictionary = entityNumber.Split(" ", StringSplitOptions.TrimEntries)[0].ToLower() switch
+            dynamic entity = null;
+     
+            if (FeatureDictionary.TryGetValue<dynamic>(entityNumber, out var obj))
+                entity = obj;
+            else
             {
-                "admin" => Context.ScenarioAdmins,
-                "agent" => Context.ScenarioAgents,
-                "client" => Context.ScenarioClients,
-                "group" => Context.ScenarioGroups,
-                "channel" => Context.ScenarioChannels
-            };
-            dynamic entity = ScenarioDictionary.Get<Dictionary<string, object>>(dictionary)[entityNumber];
+                switch (entityNumber.Split(" ", StringSplitOptions.TrimEntries)[0].ToLower())
+                {
+                    case "admin":
+                        entity = UseEntity.GetEntityWithoutLocking<Admin>(EntityRole.Admin);
+                        FeatureDictionary.Add(Context.CurrentAdmin, entity);
+                        break;
 
-            Logger.Info($"Entity with name: '{entity.Name}' was got in dictionary by name: '{entityNumber}'.\r\n" +
+                    case "agent":
+                        entity = UseEntity.GetEntityWithoutLocking<Agent>(EntityRole.Agent);
+                        FeatureDictionary.Add(Context.CurrentAgent, entity);
+                        break;
+
+                    default:
+                        throw new NotImplementedException($"This type of entity: '{entityNumber}' is not valid. ");
+                }
+            }
+
+            FeatureDictionary.Add(entityNumber, entity);
+            Logger.Info($"Entity with name: '{entity!.Name}' was got in dictionary by name: '{entityNumber}'.\r\n" +
                         $"for step: '{_scenarioContext.StepContext.StepInfo.Text}' ");
+            
             return entity;
         }
 
@@ -307,7 +306,7 @@ namespace AT_Menora.Core.Transformations
                 case EntityRole.Admin:
                     lockedEntity = UseEntity.LockEntityInDb<Admin>(entityRole);
 
-                    ScenarioDictionary.Add(Context.CurrentSuperAdmin, lockedEntity);
+                    ScenarioDictionary.Add(Context.CurrentAdmin, lockedEntity);
                     ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAdmins, entityName, lockedEntity);
                     break;
             }
@@ -315,6 +314,6 @@ namespace AT_Menora.Core.Transformations
             Logger.Info($"\r\nEntity with name: {lockedEntity!.Name} is picked in local DB up and saved in dictionary by '{entityName}' name. ");
 
             return isRole ? $"{lockedEntity!.Name}" : value;
-        }       
+        }
     }
 }

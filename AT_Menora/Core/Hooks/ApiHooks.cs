@@ -1,13 +1,12 @@
-﻿using AT_Menora.Core.WorkWithCore;
-using System.Runtime.CompilerServices;
-using AT_Menora.Implementations.EntitiesConfig;
+﻿using AT_Menora.Core.Api.Methods;
 using AT_Menora.Core.Constants;
-using AT_Menora.Implementations.ApiImplement;
-using TechTalk.SpecFlow;
-using AT_Menora.Core.Api.Methods;
 using AT_Menora.Core.Models;
-using AT_Menora.HelperProject.Context;
+using AT_Menora.Core.WorkWithCore;
 using AT_Menora.HelperProject;
+using AT_Menora.HelperProject.Context;
+using AT_Menora.Implementations.EntitiesConfig;
+using System.Runtime.CompilerServices;
+using TechTalk.SpecFlow;
 
 namespace AT_Menora.Core.Hooks
 {
@@ -38,7 +37,7 @@ namespace AT_Menora.Core.Hooks
                         {
                             case Admin:
                                 FeatureDictionary.Add(Context.SuperAdminAccessToken, accessToken);
-                                FeatureDictionary.Add(Context.CurrentSuperAdmin, lockedEntity);
+                                FeatureDictionary.Add(Context.CurrentAdmin, lockedEntity);
                                 break;
 
                         }
@@ -58,12 +57,7 @@ namespace AT_Menora.Core.Hooks
                 foreach (var name in AdminNames)
                 {
                     switch (name)
-                    {
-                        case { } when name.Contains("brand", StringComparison.OrdinalIgnoreCase):
-                            UseEntity.UnLockEntityInDbByName(EntityRole.BrandAdmin, name);
-                            FeatureDictionary.Delete(Context.BrandAdminAccessToken);
-                            break;
-
+                    {                   
                         case { } when name.Contains("super", StringComparison.OrdinalIgnoreCase):
                             UseEntity.UnLockEntityInDbByName(EntityRole.Admin, name);
                             FeatureDictionary.Delete(Context.SuperAdminAccessToken);

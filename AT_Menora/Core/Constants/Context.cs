@@ -2,28 +2,14 @@
 {
     public static class Context
     {
-        public const string TempMailBox = "tempMailBox"; 
-        public const string UnreadMails = "unreadMails";
         public const string WebDriver = "webDriver";
         public const string SuperAdminAccessToken = "superAdminAccessToken";
         public static string BrandAdminAccessToken = "brandAdminAccessToken";
 
-        public const string CountMessages = "countMessages";
-        public const string LastUserMessage = "lastUserMessage";
-        public const string LastClientMessage = "lastClientMessage";
-        public const string LastAgentMessage = "lastAgentMessage";
-        public const string CountUserFiles = "countUserFiles";
-
         #region WorkWithEntities
 
-        public const string CurrentSuperAdmin = "currentSuperAdmin";
-        public const string CurrentBrandAdmin = "currentBrandAdmin";
+        public const string CurrentAdmin = "currentSuperAdmin";
         public const string CurrentAgent = "currentAgent";
-        public const string CurrentClient = "currentClient";
-        public const string CurrentWebUIClient = "currentWebUIClient";
-        public const string CurrentChannel = "currentChannel";
-        public const string CurrentGroup = "currentGroup";
-        public const string CurrentDialogId = "currentDialogId";
 
         #endregion
 
@@ -31,14 +17,6 @@
 
         public const string ScenarioAgents = "scenarioAgents";
         public const string ScenarioAdmins = "scenarioAdmins";
-        public const string ScenarioClients = "scenarioClients";
-        public const string ScenarioGroups = "scenarioGroups";
-        public const string ScenarioChannels = "scenarioChannels";
-        public const string AreThereScenarioActiveDialogs = "AreThereScenarioActiveDialogs";
-
-        public const string CurrentAgentMessage = "currentAgentMessage";
-        public const string CurrentUsefulPhrases = "currentUsefulPhrases";
-        public const string CurrentUsefulLinks = "currentUsefulLinks";
 
         #endregion
 

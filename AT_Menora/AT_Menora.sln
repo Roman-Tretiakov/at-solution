@@ -16,6 +16,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution items", "Solution items", "{BBF5274A-66AF-4044-B70A-1A7DD8B558AF}"
 	ProjectSection(SolutionItems) = preProject
 		dev.runsettings = dev.runsettings
+		environments.xml = environments.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{F2EA9366-60B1-413B-8DA7-F50396998F1D}"

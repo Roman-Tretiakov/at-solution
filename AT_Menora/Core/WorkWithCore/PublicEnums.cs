@@ -41,9 +41,9 @@
         Invisible
     }
 
-    public enum Locations
+    public enum AuthProviders
     {
-        RightSidebar, Settings, Conversations, Chat, TakeABreak, Notifications, MyProfile, Logout, GroupChat
+        Auth0, Local
     }
 
     public enum SubLocations
