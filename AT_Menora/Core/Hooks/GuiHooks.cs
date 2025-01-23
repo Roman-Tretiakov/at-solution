@@ -1,10 +1,7 @@
 ﻿using AT_Menora.Core.Constants;
-using AT_Menora.Core.Models;
 using AT_Menora.Core.WorkWithCore;
 using AT_Menora.HelperProject;
 using AT_Menora.HelperProject.Context;
-using AT_Menora.Implementations.EntitiesConfig;
-using AT_Menora.Implementations.GuiImplement;
 using OpenQA.Selenium;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -24,13 +21,7 @@ namespace AT_Menora.Core.Hooks
         private bool _isAfterScenarioStarted;
 
         private string PageName { get; set; }
-        private string RoleName { get; set; }
-        private bool IsAuthorized { get; set; } 
-        private string EntityType { get; set; } = "user";
-        private string ProviderType { get; set; } = string.Empty;
-
-        private string AdminNumber { get; set; }
-        private string AgentNumber { get; set; }
+        private bool IsAuthorized { get; set; }
 
 
         private static readonly string AppDomain = EnvParams.GetDomainUrlByRole(EntityRole.Admin);
@@ -142,9 +133,7 @@ namespace AT_Menora.Core.Hooks
         {
             GetStepInfo(_scenarioContext.StepContext.StepInfo.Text);
             if (PageName != null) ScenarioDictionary.Add("pageName", PageName);
-            if (EntityType != null) ScenarioDictionary.Add("entityType", EntityType);
             if (IsAuthorized) ScenarioDictionary.Add("isAuthorized", IsAuthorized);
-            if (ProviderType != null) ScenarioDictionary.Add("providerType", ProviderType);
 
             #region GUI scenarios
 
@@ -154,8 +143,6 @@ namespace AT_Menora.Core.Hooks
             {
                 if (IsAuthorized)
                     GoToUrl(AppDomain);
-
-                //if (TabName is { Length: > 0 }) SelectTab();
             }
 
             #endregion
@@ -204,9 +191,6 @@ namespace AT_Menora.Core.Hooks
         [AfterStep(Order = 0)]
         public void AfterStep()
         {
-            RoleName = null;
-            ProviderType = null;
-            EntityType = null;
             IsAuthorized = false;
             PageName = null;
         }
@@ -219,7 +203,7 @@ namespace AT_Menora.Core.Hooks
         {
             const string pageNamePattern = @"(.*\s)?(\son\s)?(?<pageName>\w+(?: \w+){0,2}) [Pp]age .*";
             const string linkAddressPattern = @".+ on (?<pageName>.+) page in (?<tabName>.+) tab";
-            const string authorizedPattern = @"[Uu]ser (?:.*)? has (?<authType>(?:un)?authorized) .*";
+            const string authorizedPattern = @"[Uu]ser (?:.*) has (?<authType>(?:un)?authorized) .*";
 
             var pageName = new Regex(pageNamePattern).Matches(stepText);
             var linkAddress = new Regex(linkAddressPattern).Matches(stepText);
@@ -251,55 +235,6 @@ namespace AT_Menora.Core.Hooks
                     case "admin": PageName = AppDomain; break;
                     default: throw new Exception("This page name is not valid"); ;
                 }
-            }
-        }
-
-        public void AuthorizationLocal(string implementType, EntityRole role)
-        {
-            var userNumber = role switch
-            {
-                EntityRole.Agent => AgentNumber,
-                EntityRole.Admin => AdminNumber,
-                _ => null
-            };
-
-            switch (implementType.ToLower())
-            {
-                case "gui":
-                    if (role is EntityRole.Admin | role is EntityRole.Agent)
-                        new RegistrationByLoginAndPasswordImplement().LocalAuthorizationGui(role, userNumber);
-                    break;
-
-                case "api":
-                    switch (role)
-                    {
-                        case EntityRole.Admin:
-                            {
-                                Admin admin;
-                                var scenarioAdmins = ScenarioDictionary.Get<Dictionary<string, object>>(Context.ScenarioAdmins);
-
-                                if (scenarioAdmins != null && scenarioAdmins.ContainsKey(userNumber))
-                                {
-                                    admin = (Admin)scenarioAdmins[userNumber];
-                                }
-                                else
-                                {
-                                    admin = UseEntity.LockEntityInDb<Admin>(role);
-                                    ScenarioDictionary.AddKeyAndValueToExistDictionary(Context.ScenarioAdmins, userNumber, admin);
-                                }
-
-                                Token = admin.AccessToken;
-
-                                ScenarioDictionary.Add(Context.CurrentAdmin, admin);
-                                break;
-                            }
-
-                        default:
-                            throw new ArgumentException($"Role '{role}' is not valid during local authorization. ");
-                    }
-                    break;
-
-                default: throw new Exception($"Implement type '{implementType}' is not valid. ");
             }
         }
 

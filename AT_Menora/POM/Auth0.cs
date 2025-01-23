@@ -15,7 +15,7 @@ namespace AT_Menora.POM
 
         #region AuthorizeApp
 
-        public static readonly By AcceptButton = By.CssSelector("button[type='accept']");
+        public static readonly By AcceptButton = By.CssSelector("button[value='accept']");
 
         #endregion
 

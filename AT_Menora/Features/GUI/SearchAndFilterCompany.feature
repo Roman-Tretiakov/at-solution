@@ -4,10 +4,12 @@ Feature: Search and filter companies
     I want to search and filter companies in the Contacts table
     So that I can quickly find and manage relevant records
 
+Background:
+	Given User Admin 1 has authorized using 'auth0' account (Gui)
+
 @p1 @positive @smoke
 Scenario: Successful search by company name
-	Given I am logged into the Menora-Trading system as an admin
-	And I have navigated to the Contacts page
+	Given Contacts page is opened (Gui)
 	When I enter a partial or full company name in the search field
 	And I press Enter or click the "Search" button
 	Then The Contacts table should display only matching company records

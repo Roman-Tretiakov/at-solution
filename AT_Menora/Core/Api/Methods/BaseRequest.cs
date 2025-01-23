@@ -18,7 +18,7 @@ namespace AT_Menora.Core.Api.Methods
 
         public BaseRequest(string controllerUrl, string methodUrl, Method reqMethod, CookieContainer cookies = null)
         {
-            _options = new RestClientOptions(controllerUrl + methodUrl) { CookieContainer = cookies, MaxTimeout = 120000 };
+            _options = new RestClientOptions(controllerUrl + methodUrl) { CookieContainer = cookies, Timeout = TimeSpan.FromSeconds(120) };
             _client = new RestClient(_options);
             _request = new RestRequest { Method = reqMethod };
         }

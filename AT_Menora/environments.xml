@@ -3,18 +3,18 @@
 <root>
   <environment name="dev">
     <role name="admin">
-      <url>https://menora-trading.unitup.space</url>
+      <url>https://uat-menora-trading.unitup.space</url>
     </role>
     <role name="agent">
-      <url>https://menora-trading.unitup.space</url>
+      <url>https://uat-menora-trading.unitup.space</url>
     </role>
   </environment>
   <environment name="uat">
     <role name="admin">
-      <url>https://menora-trading.unitup.space</url>
+      <url>https://uat-menora-trading.unitup.space</url>
     </role>
     <role name="agent">
-      <url>https://menora-trading.unitup.space</url>
+      <url>https://uat-menora-trading.unitup.space</url>
     </role>
   </environment>
 </root>

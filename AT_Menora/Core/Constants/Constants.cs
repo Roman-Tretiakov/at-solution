@@ -16,10 +16,10 @@ namespace AT_Menora.Core.Constants
         #region Constants for work with local DB
 
         public static string ConnectionStringToCopiesLocalDb(string dbName) =>
-            GetPathToSolutionRoot() + $"\\ATFramework\\bin\\Debug\\net6.0\\LocalsDB\\{dbName}DB.mdf";
+            GetPathToSolutionRoot() + $"\\bin\\Debug\\net6.0\\LocalsDB\\{dbName}DB.mdf";
 
         public static string ConnectionStringToSourceLocalDb(string dbName) =>
-            GetPathToSolutionRoot() + $"\\ATFramework\\LocalsDB\\{dbName}DB.mdf";
+            GetPathToSolutionRoot() + $"\\LocalsDB\\{dbName}DB.mdf";
 
         public static string GetPathToSolutionRoot()
         {
@@ -34,12 +34,14 @@ namespace AT_Menora.Core.Constants
         #region TestEntityNames
 
         public const string UserRole = "roleName";
+        public const string AdminDefaultName = "admin";
 
         #endregion
 
         #region Cookies
 
         public const string AccessToken = "accessToken";
+        public const string AuthorizeCookies = "authorizeCookies";
 
         #endregion
     }

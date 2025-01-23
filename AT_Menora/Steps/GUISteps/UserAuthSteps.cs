@@ -16,6 +16,7 @@ namespace AT_Menora.Steps.GUISteps
                     case AuthProviders.Auth0:
                         if (LoginPage.IsLoginPageOpened())
                             LoginPage.Auth0Login();
+                        Thread.Sleep(2000);
                         Auth0.Login(obj);
                         break;
 

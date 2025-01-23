@@ -49,7 +49,7 @@ namespace AT_Menora.Implementations.EntitiesConfig
         {
             switch (role)
             {
-                case EntityRole.Admin or EntityRole.SuperAdmin: AdminDb.UnlockAdmin(DbType, (Admin)entity); break;
+                case EntityRole.Admin: AdminDb.UnlockAdmin(DbType, (Admin)entity); break;
                 default: throw new NotImplementedException($"{entity.GetType().Name} is unhandled type yet");
             }
         }

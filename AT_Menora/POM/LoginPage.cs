@@ -8,7 +8,7 @@ namespace AT_Menora.POM
 
         #region Locators
 
-        public static readonly By loginButton = By.CssSelector("button[class]");
+        private static readonly By loginButton = By.CssSelector("button[class]");
 
         #endregion
 

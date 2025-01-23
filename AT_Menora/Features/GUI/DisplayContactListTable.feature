@@ -9,11 +9,8 @@ Background:
 
 @p1 @positive @smoke
 Scenario: Successful loading of contact list
-	Given I am logged into the Menora-Trading system as an admin
-	And I have navigated to the Contacts page
-	When The page loads
-	Then The contact list should be displayed in a table
-	And Each row should represent a single partner contact
+	When I open Contacts page (Gui)
+	Then The contact list is displayed (Gui)
 
 @p2 @positive
 Scenario: Display contact list with search filter applied

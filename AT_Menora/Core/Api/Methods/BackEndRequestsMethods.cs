@@ -137,7 +137,7 @@ namespace AT_Menora.Core.Api.Methods
 
             switch (userName)
             {
-                case { } when userName.ToLower().Contains("superadmin"):
+                case { } when userName.ToLower().Contains("admin"):
 
                     if (FeatureDictionary.TryGetValue(Context.SuperAdminAccessToken, out string adminToken))
                         return adminToken;
