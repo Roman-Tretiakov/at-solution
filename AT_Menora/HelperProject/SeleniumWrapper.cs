@@ -11,6 +11,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using Keys = OpenQA.Selenium.Keys;
 
 namespace AT_Menora.HelperProject
 {
@@ -1048,7 +1049,7 @@ namespace AT_Menora.HelperProject
         /// <returns></returns>
         public static IWebElement FindElementByText(ReadOnlyCollection<IWebElement> elements, string text)
         {
-            return elements.First(i => i.Text.ToLower().Equals(text.ToLower()));
+            return elements.First(i => i.Text.ToLower().Contains(text.ToLower()));
         }
 
         public static IWebElement FindElementByPartialText(string text, ReadOnlyCollection<IWebElement> elements)

@@ -7,9 +7,18 @@ Feature: Display Contact List (Table)
 Background:
 	Given User Admin 1 has authorized using 'auth0' account (Gui)
 
-@p1 @positive @smoke
+@p1 @positive @smoke @Automated
+Scenario: Successful creating of a new contact
+	Given Contacts page is opened (Gui)
+	When I create a new contact with 'unique name' (Gui)
+	Then The contact 'used unique name' is displayed (Gui)
+
+@p1 @positive @smoke @Automated
 Scenario: Successful loading of contact list
-	When I open Contacts page (Gui)
+	Given Contacts page is opened (Gui)
+	And Contact list is empty (Gui)
+	When I upload contacts from file (Gui)
+	#And I reload page (Gui)
 	Then The contact list is displayed (Gui)
 
 @p2 @positive

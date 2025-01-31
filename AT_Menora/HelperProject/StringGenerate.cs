@@ -2,6 +2,7 @@
 using AT_Menora.Core.WorkWithCore;
 using OpenQA.Selenium;
 using static AT_Menora.HelperProject.SupportMethods;
+using Keys = OpenQA.Selenium.Keys;
 
 namespace AT_Menora.HelperProject
 {

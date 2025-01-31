@@ -10,6 +10,9 @@ namespace AT_Menora.Core.Constants
 
         public const string EnvironmentConfig = @"\environments.xml";
         public const string DefaultSettingsConfig = @"\DefaultSettings.xml";
+        public const string NameFolderForUpload = "Resources";
+
+        public const string ContactsFileName = "contacts*.xlsx";
 
         #endregion
 

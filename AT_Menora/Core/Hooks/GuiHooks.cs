@@ -233,7 +233,7 @@ namespace AT_Menora.Core.Hooks
                 switch (pageName[0].Groups["pageName"].ToString().ToLower())
                 {
                     case "admin": PageName = AppDomain; break;
-                    default: throw new Exception("This page name is not valid"); ;
+                    //default: throw new Exception("This page name is not valid"); 
                 }
             }
         }

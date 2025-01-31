@@ -5,7 +5,7 @@ namespace AT_Menora.Implementations.GuiImplement
 {
     public static class WorkWithPage
     {
-        public enum ElementList { ContactList, }
+        
 
         public static void OpenPage(string url)
         {
