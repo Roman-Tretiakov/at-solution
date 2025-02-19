@@ -1,4 +1,4 @@
-﻿@JN @MenoraTrading @ContactMenegment @MEN-178 @CreateTGBot @Manual
+﻿@JN @MenoraTrading @MEN-178 @CreateTGBot @Manual
 Feature: Create TG bot
     As an potential client
     I want to have possibility to contact with the company from my TG account
