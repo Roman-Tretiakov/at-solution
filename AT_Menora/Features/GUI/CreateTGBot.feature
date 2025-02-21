@@ -30,4 +30,17 @@ Scenario: Lead was created just as client answered TG bot
 	And Bot welcome message is received
 	When Client sent first message
 	Then Lead is created in the system
-	And Data od the lead is shown on Lead tab in admin panel 
+	And Data of the lead is shown on Lead tab in admin panel 
+
+@p1 @positive @smoke
+Scenario Outline: Lead stays contact when successful status is applied
+	Given Active successful dialog with the bot
+	And Contact tab is not contained data of the lead
+	When Bot send <status> lead status to the system
+	Then Contact by lead data is created in the system
+	And Contact tab is contained data of the lead with <status> lead status
+	And Lead status changed to <status> in Leads tab 
+	Examples: 
+	| status          |
+	| Interested      |
+	| Ready for agent |
