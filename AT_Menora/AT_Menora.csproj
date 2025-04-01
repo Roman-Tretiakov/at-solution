@@ -81,11 +81,4 @@
     <Folder Include="Steps\APISteps\" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include=".nuget\NuGet.Config" />
-    <None Include=".nuget\NuGet.exe" />
-    <None Include=".nuget\NuGet.targets" />
-    <None Include=".nuget\packages.config" />
-  </ItemGroup>
-
 </Project>
