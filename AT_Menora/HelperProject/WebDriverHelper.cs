@@ -42,7 +42,7 @@ namespace AT_Menora.HelperProject
 
                     FeatureDictionary.Current["folderPath"] = path;
                     foreach (var externalOption in externalOptions)
-                        if (externalOption != "")
+                        if (externalOption != "" && externalOption != "--headless")
                             chromeOptions.AddArguments(externalOption);
 
                     chromeOptions.AddArguments("--browser.download.folderList=2");
@@ -58,7 +58,7 @@ namespace AT_Menora.HelperProject
                     chromeOptions.AddUserProfilePreference("safebrowsing.enabled", true);
                     chromeOptions.AddUserProfilePreference("download.default_directory", path);
 
-                    new DriverManager().SetUpDriver(new ChromeConfig(), VersionResolveStrategy.MatchingBrowser);
+                    new DriverManager().SetUpDriver(new ChromeConfig(), VersionResolveStrategy.Latest);
                     driver = new ChromeDriver(ChromeDriverService.CreateDefaultService(), chromeOptions, TimeSpan.FromMinutes(3));
                     driver.Manage().Timeouts().AsynchronousJavaScript = TimeSpan.FromMinutes(5);
 
