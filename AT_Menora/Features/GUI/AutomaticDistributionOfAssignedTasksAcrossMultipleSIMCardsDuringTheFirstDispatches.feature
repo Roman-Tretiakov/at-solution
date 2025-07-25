@@ -118,3 +118,26 @@ Scenario: Smart selection during peak loads
     | SIM5   | ~20            |
     | SIM3   | ~10            |
     | Others | ~5             |
+
+@p3 @positive
+Scenario: Handle new SIM card introduction
+    Given New SIM card added to system
+    When First task assignment occurs
+    Then System assigns initial baseline score (5.0)
+    And Gradually increases workload as reliability confirmed
+
+@p3 @negative
+Scenario: Reject invalid operations
+    Given SIM1 with load score 5.0
+    When System attempts impossible operation (e.g., 10 convs/minute)
+    Then System rejects operation before assignment
+    And Triggers flood protection alert
+    And Does not affect SIM1's load score
+
+@p2 @positive
+Scenario: Weekend/holiday load adjustments
+    Given Current day is weekend
+    And Weekend load factor configured to 0.7
+    When System calculates load scores
+    Then Applies 30% reduction to all thresholds
+    And Allows 30% more operations before penalties
