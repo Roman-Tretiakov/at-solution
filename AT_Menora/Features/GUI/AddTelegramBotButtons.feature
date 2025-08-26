@@ -10,7 +10,7 @@ Scenario: User requests grain prices via button
     When User clicks "Grain Prices" button
     Then Bot displays current prices in format:
         """
-        🌾 Цены на зерно:
+        Цены на зерно:
         Пшеница 2 класс - 6200 грн/т
         Кукуруза - 5900 грн/т
         Ячмень - 5700 грн/т
@@ -23,7 +23,7 @@ Scenario: User requests collection points via button
     When User clicks "Collection Points" button
     Then Bot displays collection points in format:
         """
-        📍 Пункты приема:
+        Пункты приема:
         ТИС-Зерно
         Бориваж
         ТИС-Минудобрения
