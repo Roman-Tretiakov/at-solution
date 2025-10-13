@@ -20,7 +20,7 @@ Scenario Outline: Schedule monthly price sending with different day options
     Given User has selected contacts on Contacts page
     And User opened "Schedule image sending" dialog
     When User selects "Monthly" frequency
-    And Chooses "<day_option>" day selection
+    And Chooses <day_option> day selection
     And Sets time to "10:00 AM"
     And Confirms the schedule
     Then System creates task with cron expression matching "<expected_expression>"
