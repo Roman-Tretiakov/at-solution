@@ -70,3 +70,148 @@ Scenario: Bulk message retrieval with pagination via API
 	| skip      | 0     |
 	| take      | 40    |
 	Then 0-40 messages for this phone number is displayed
+
+@p1 @positive @smoke @Gui
+Scenario: Store complete message history from Telegram bot
+    Given Customer is chatting with Telegram bot
+    When Bot sends message to customer
+    Then System stores message in our database with details:
+        | Field         | Description           |
+        | message_id    | Unique identifier     |
+        | sender        | "bot"                 |
+        | receiver      | customer_id           |
+        | content       | Message text          |
+        | timestamp     | Current time          |
+        | messenger     | "Telegram"            |
+    And Message is immediately available in dashboard
+
+@p1 @positive @Gui
+Scenario: Store customer messages from Telegram account
+    Given Customer sends message to bot from Telegram
+    When Message is received by our system
+    Then System stores message in our database with details:
+        | Field         | Description           |
+        | message_id    | Unique identifier     |
+        | sender        | customer_id           |
+        | receiver      | "bot"                 |
+        | content       | Message text          |
+        | timestamp     | Current time          |
+        | messenger     | "Telegram"            |
+    And Message is immediately available in dashboard
+
+@p2 @positive @Gui
+Scenario: Display complete conversation history for dialog
+    Given Multiple messages exist in conversation between bot and customer
+    When User views conversation history in dashboard
+    Then System displays all messages in chronological order
+    And Each message shows:
+        | Element       | Displayed |
+        | Sender        | Yes       |
+        | Timestamp     | Yes       |
+        | Content       | Yes       |
+        | Messenger     | Yes       |
+    And Bot and customer messages are clearly distinguished
+
+@p2 @positive @Gui
+Scenario: Real-time message synchronization
+    Given Active conversation between bot and customer
+    When New message is sent from either side
+    Then System stores message within 1 second
+    And Dashboard updates in real-time without refresh
+    And New message appears in conversation history
+
+@p3 @positive @Gui
+Scenario: Handle high frequency message exchange
+    Given Rapid message exchange (10+ messages per minute)
+    When System processes incoming messages
+    Then All messages are stored without loss
+    And Order of messages is preserved
+    And Timestamps reflect actual sending times
+
+@p2 @positive @Gui
+Scenario: Message storage during bot downtime
+    Given Bot service is temporarily unavailable
+    When Customer sends messages during downtime
+    Then System stores messages when bot recovers
+    And All messages are preserved with correct timestamps
+    And Conversation history remains complete
+
+@p3 @positive @Gui
+Scenario: Message deduplication prevention
+    Given Same message is received multiple times
+    When System processes duplicate messages
+    Then Each message is stored only once
+    And Duplicate detection prevents data redundancy
+    And Unique message_id ensures no duplicates
+
+@p2 @negative @Gui
+Scenario: Handle malformed message data
+    Given Message with invalid format is received
+    When System attempts to store message
+    Then Message is stored with error flag
+    And Original data is preserved for debugging
+    And System continues processing other messages
+
+@p1 @positive
+Scenario: Search and filter message history
+    Given Conversation history contains multiple messages
+    When User applies search filter for specific keyword
+    Then System displays only messages containing keyword
+    And Search works across both bot and customer messages
+    And Results maintain chronological order
+
+@p3 @positive @Gui
+Scenario: Message attachment storage
+    Given Customer sends message with attachment (image, file)
+    When System receives message with attachment
+    Then Attachment is stored in our file storage
+    And Message record includes attachment reference
+    And Dashboard displays attachment appropriately
+
+@p2 @positive
+Scenario: Conversation history export
+    Given Complete message history exists for conversation
+    When User exports conversation history
+    Then System generates export with all messages
+    And Export includes all message metadata
+    And Format preserves conversation flow
+
+@p3 @positive @Gui
+Scenario: Message encryption and security
+    Given Messages are stored in our database
+    When Examining database storage
+    Then Sensitive message content is encrypted
+    And Only authorized systems can decrypt messages
+    And Customer privacy is maintained
+
+@p2 @negative
+Scenario: Network interruption during message transmission
+    Given Network connectivity issues occur
+    When Messages are being transmitted to our system
+    Then System implements retry mechanism
+    And Messages are eventually stored when connection resumes
+    And No data is lost during interruptions
+
+@p3 @positive @Gui
+Scenario: Message storage performance with large history
+    Given Conversation with 10,000+ messages
+    When User accesses conversation history
+    Then System loads history efficiently (under 3 seconds)
+    And Pagination or lazy loading is implemented
+    And User can navigate entire history smoothly
+
+@p2 @positive @Gui
+Scenario: Cross-platform message consistency
+    Given Customer uses multiple devices for same conversation
+    When Messages are sent from different devices
+    Then System maintains single conversation history
+    And All messages are stored in correct order
+    And Device information is tracked if available
+
+@p3 @positive @Gui
+Scenario: Message editing and deletion handling
+    Given Customer edits or deletes message in Telegram
+    When Edit/delete event is detected
+    Then System updates stored message accordingly
+    And History reflects current message state
+    And Audit trail tracks changes
