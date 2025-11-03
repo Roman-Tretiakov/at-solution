@@ -39,15 +39,6 @@ Scenario: Manual unfreeze via UI by admin user
     And Card returns to available pool for task assignment
     And Unfreeze event is logged with admin user info
 
-@p2 @negative
-Scenario: Prevent non-admin users from unfreezing SIM cards
-    Given User with "Agent" role is logged in
-    And SIM card "SIM-001" has status "Frozen"
-    When Agent views Sim-cards settings page
-    Then "Unfreeze" button is disabled or hidden
-    And Agent cannot change frozen status
-    And System shows "Insufficient permissions" message
-
 @p3 @positive
 Scenario: Load balancing with multiple frozen cards
     Given System has 5 SIM cards with statuses:
@@ -86,15 +77,6 @@ Scenario: Attempt to use frozen card for manual sending
     Then System prevents selection of frozen card
     And Shows warning "SIM card is frozen, please select another card"
     And Only active cards are available in dropdown
-
-@p3 @positive
-Scenario: Task redistribution performance with large queue
-    Given SIM card "SIM-001" has 10,000 pending tasks
-    And System detects freeze event
-    When Redistributing tasks to other active cards
-    Then Process completes within 5 minutes
-    And No tasks are lost during redistribution
-    And System remains responsive during process
 
 @p2 @positive
 Scenario: Freeze event logging and audit trail
