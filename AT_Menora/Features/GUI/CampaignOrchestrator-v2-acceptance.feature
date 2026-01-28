@@ -1,4 +1,4 @@
-﻿@JN @SalesOutreach @CampaignOrchestratorV2 @GUI @SO-11
+﻿@JN @SalesOutreach @CampaignOrchestratorV2 @GUI @SO-7
 Feature: Campaign Creation and Configuration
     As an authorized user of Menora-Trading system
     I want to create and configure messaging campaigns
