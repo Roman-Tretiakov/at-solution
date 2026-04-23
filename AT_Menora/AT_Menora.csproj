@@ -78,6 +78,7 @@
 
   <ItemGroup>
     <Folder Include="Implementations\ApiImplement\ApiStepImplement\" />
+    <Folder Include="Resources\" />
     <Folder Include="Steps\APISteps\" />
   </ItemGroup>
 
